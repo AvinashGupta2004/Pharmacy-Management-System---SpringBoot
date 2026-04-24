@@ -1,0 +1,25 @@
+version: "3.7"
+
+services:
+  app:
+    build: .
+    ports:
+      - "8080:8080"
+    networks:
+      - pharmacy_network
+
+  postgres:
+    image: postgres:latest
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: avinash@123
+      POSTGRES_DB: pharmacy
+
+    networks:
+      - pharmacy_network
+    ports:
+      - "5432:5432"
+
+networks:
+  pharmacy_network:
+    driver: bridge
